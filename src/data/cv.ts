@@ -13,7 +13,7 @@ export const perfil = {
   linkedin: '', // ej. 'https://www.linkedin.com/in/tu-usuario'
   github: 'https://github.com/j4pon',
   resumen:
-    'Ingeniero de Sistemas con más de 15 años construyendo software full-stack, integraciones financieras e infraestructura. Diseño y llevo a producción sistemas transaccionales, banca online, pasarelas de pago y apps móviles, de punta a punta: del análisis al despliegue, con foco en calidad, rendimiento y disponibilidad.',
+    'Ingeniero de Sistemas con más de 15 años construyendo software full-stack para banca y finanzas. Diseño y llevo a producción sistemas transaccionales, procesadores de transferencias, banca online, pasarelas de pago y apps móviles, de punta a punta: del análisis al despliegue, con foco en calidad, rendimiento y disponibilidad. Integro la inteligencia artificial en mi forma de trabajar, con agentes de código para diseñar, programar, probar y documentar, lo que me permite entregar más rápido sin sacrificar calidad.',
 };
 
 export const cifras = [
@@ -62,6 +62,7 @@ export const servicios = [
 ];
 
 export const habilidades = [
+  { grupo: 'Inteligencia artificial', items: ['Claude Code', 'Agentes de código', 'Prompting técnico', 'Generación de pruebas', 'Documentación asistida'] },
   { grupo: 'Lenguajes', items: ['Go', 'Java SE/EE', 'C#', 'TypeScript', 'JavaScript', 'Python', 'PHP'] },
   { grupo: 'Frontend', items: ['Angular', 'React', 'Vue.js', 'Astro', 'Ionic', 'Xamarin', 'HTML5', 'CSS3 / Sass', 'Bootstrap'] },
   { grupo: 'Backend', items: ['Spring', 'Hibernate / JPA', 'JBoss', 'Node.js', 'APIs REST/JSON', 'JWT / OAuth', 'SSE'] },
@@ -72,8 +73,8 @@ export const habilidades = [
 
 export const proyectos = [
   {
-    nombre: 'Procesador de adelantos de efectivo',
-    rol: 'Arquitectura y desarrollo',
+    nombre: 'Servicredi — Procesador de adelantos de efectivo',
+    rol: 'ADITIVA · Arquitectura y desarrollo',
     texto:
       'Plataforma fintech que recibe solicitudes de adelanto, valida al cliente y su línea de crédito, y abona en su cuenta vía API bancaria. Microservicios en Go con balanceador propio, cola Oracle AQ, journal append-only, notificaciones en tiempo real y consolas Angular para operadores.',
     tags: ['Go', 'Oracle AQ', 'Angular', 'OAuth', 'SSE'],
@@ -120,6 +121,8 @@ export const experiencia = [
     periodo: 'Jul 2014 – Actualidad',
     descripcion: 'Servicios tecnológicos para el sector financiero y retail.',
     logros: [
+      'Procesador de adelantos de efectivo para Servicredi: arquitectura y desarrollo de la plataforma que valida al cliente y su línea de crédito y abona en su cuenta vía API bancaria (BaaS). Microservicios en Go, balanceador propio, cola Oracle AQ, journal append-only, OAuth con firma de mensajes, notificaciones en tiempo real y consolas de operación en Angular.',
+      'Desarrollo asistido por IA: uso agentes de código (Claude Code) en el día a día para diseñar, programar, probar y documentar, reduciendo los tiempos de entrega.',
       'Sistema de Administración de Tarjetas (SAT): solicitud y reparto de tarjetas a nivel nacional.',
       'Integración transaccional entre TFC y Unibanca.',
       'Banca online e intranet: transferencias, pago de créditos y consulta de saldos.',
