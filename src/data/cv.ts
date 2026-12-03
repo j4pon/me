@@ -4,6 +4,8 @@ export const perfil = {
   nombre: 'Jhon Pedro Roque Apón',
   nombreCorto: 'Jhon Roque',
   iniciales: 'JR',
+  // Foto en public/. Déjala vacía ('') para mostrar las iniciales.
+  foto: 'foto.jpg',
   titulo: 'Ingeniero de Sistemas · Desarrollador Full-Stack',
   especialidad: 'Software para el sector financiero',
   ubicacion: 'Lima, Perú',
