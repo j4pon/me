@@ -1,0 +1,396 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import {
+  perfil,
+  cifras,
+  servicios,
+  habilidades,
+  proyectos,
+  experiencia,
+  formacion,
+  idiomas,
+} from '../data/cv';
+
+const wa = `https://wa.me/${perfil.whatsapp}?text=${encodeURIComponent(
+  'Hola Jhon, vi tu portafolio y quisiera conversar sobre un proyecto.',
+)}`;
+const telVisible = perfil.whatsapp.replace(/^51/, '').replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
+const anio = new Date().getFullYear();
+
+const nav = [
+  ['#servicios', 'Servicios'],
+  ['#experiencia', 'Experiencia'],
+  ['#proyectos', 'Proyectos'],
+  ['#habilidades', 'Habilidades'],
+  ['#contacto', 'Contacto'],
+];
+---
+<Base>
+  <header class="topbar no-print">
+    <div class="wrap topbar-in">
+      <a href="#inicio" class="brand"><span class="logo">{perfil.iniciales}</span>{perfil.nombreCorto}</a>
+      <nav class="nav" aria-label="Secciones">
+        {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+      </nav>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Cambiar tema claro u oscuro">
+        <Icon name="moon" class="icon i-moon" />
+        <Icon name="sun" class="icon i-sun" />
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="inicio" class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <p class="eyebrow">{perfil.especialidad}</p>
+          <h1>{perfil.nombre}</h1>
+          <p class="hero-role">{perfil.titulo}</p>
+          <p class="hero-sum">{perfil.resumen}</p>
+          <div class="hero-cta no-print">
+            <a class="btn btn-primary" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" class="icon" />Conversemos</a>
+            <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+            <button class="btn btn-ghost" type="button" id="print-btn"><Icon name="download" class="icon" />Descargar CV</button>
+          </div>
+          <ul class="hero-meta">
+            <li><Icon name="pin" class="icon" />{perfil.ubicacion}</li>
+            <li><Icon name="mail" class="icon" /><a href={`mailto:${perfil.email}`}>{perfil.email}</a></li>
+            <li class="print-only"><Icon name="whatsapp" class="icon" />{telVisible}</li>
+          </ul>
+        </div>
+        <div class="hero-card card no-print" aria-hidden="true">
+          <div class="avatar">{perfil.iniciales}</div>
+          <div class="term">
+            <span class="c">$</span> whoami<br />
+            <span class="o">ingeniero de sistemas</span><br />
+            <span class="c">$</span> stack --top<br />
+            <span class="o">go · java · c# · angular · oracle</span><br />
+            <span class="c">$</span> foco<br />
+            <span class="o">fintech · pagos · apis</span><span class="cursor">▍</span>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <ul class="stats">
+          {cifras.map((c) => (
+            <li class="card">
+              <strong>{c.valor}</strong>
+              <span>{c.etiqueta}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="alt no-print">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Servicios</p>
+          <h2>Qué puedo construir para tu negocio</h2>
+          <p>Desarrollo de software a medida, con experiencia real en banca y finanzas.</p>
+        </div>
+        <div class="grid-3">
+          {servicios.map((s) => (
+            <article class="card svc">
+              <span class="svc-ic"><Icon name={s.icono} class="icon" /></span>
+              <h3>{s.titulo}</h3>
+              <p>{s.texto}</p>
+            </article>
+          ))}
+        </div>
+        <div class="card shop">
+          <span class="svc-ic"><Icon name="bag" class="icon" /></span>
+          <div>
+            <h3>Productos — próximamente</h3>
+            <p>Estoy preparando una tienda con soluciones listas para usar. Si te interesa algo en particular, escríbeme.</p>
+          </div>
+          <a class="btn btn-primary" href={wa} target="_blank" rel="noopener">Avísame</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section id="experiencia">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Experiencia</p>
+          <h2>Trayectoria profesional</h2>
+        </div>
+        <ol class="timeline">
+          {experiencia.map((e) => (
+            <li>
+              <div class="tl-head">
+                <div>
+                  <h3>{e.cargo}</h3>
+                  <p class="tl-co">{e.empresa}</p>
+                </div>
+                <span class="tl-date">{e.periodo}</span>
+              </div>
+              {e.descripcion && <p class="tl-desc">{e.descripcion}</p>}
+              <ul>
+                {e.logros.map((l) => {
+                  const m = l.match(/^(.{3,60}?)(: | — )(.*)$/);
+                  return m ? <li><strong>{m[1]}</strong>{m[2] === ': ' ? ': ' : ' — '}{m[3]}</li> : <li>{l}</li>;
+                })}
+              </ul>
+              {e.tags && <div class="tags tl-tags">{e.tags.map((t) => <span class="tag">{t}</span>)}</div>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Proyectos</p>
+          <h2>Proyectos destacados</h2>
+        </div>
+        <div class="grid-2">
+          {proyectos.map((p) => (
+            <article class="card proj">
+              <p class="proj-rol">{p.rol}</p>
+              <h3>{p.nombre}</h3>
+              <p>{p.texto}</p>
+              <div class="tags">{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Habilidades</p>
+          <h2>Stack técnico</h2>
+        </div>
+        <div class="grid-3">
+          {habilidades.map((h) => (
+            <div class="card skill">
+              <h3>{h.grupo}</h3>
+              <div class="tags">{h.items.map((i) => <span class="tag">{i}</span>)}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section id="formacion" class="alt">
+      <div class="wrap two-col">
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">Formación</p>
+            <h2>Estudios y certificaciones</h2>
+          </div>
+          <ul class="edu">
+            {formacion.map((f) => (
+              <li>
+                <span class="edu-ic"><Icon name="cap" class="icon" /></span>
+                <div>
+                  <h3>{f.titulo}</h3>
+                  <p>{f.lugar}</p>
+                </div>
+                <span class="tl-date">{f.anio}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <div class="section-head">
+            <p class="eyebrow">Idiomas</p>
+            <h2>Idiomas</h2>
+          </div>
+          <ul class="langs">
+            {idiomas.map((i) => (
+              <li class="card"><strong>{i.idioma}</strong><span>{i.nivel}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="no-print">
+      <div class="wrap">
+        <div class="card contact">
+          <div>
+            <p class="eyebrow">Contacto</p>
+            <h2>¿Tienes un proyecto en mente?</h2>
+            <p>Cuéntame qué necesitas y te respondo con una propuesta.</p>
+          </div>
+          <div class="contact-links">
+            <a class="btn btn-primary" href={wa} target="_blank" rel="noopener"><Icon name="whatsapp" class="icon" />WhatsApp</a>
+            <a class="btn btn-ghost" href={`mailto:${perfil.email}`}><Icon name="mail" class="icon" />Correo</a>
+            {perfil.linkedin && <a class="btn btn-ghost" href={perfil.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" class="icon" />LinkedIn</a>}
+            {perfil.github && <a class="btn btn-ghost" href={perfil.github} target="_blank" rel="noopener"><Icon name="github" class="icon" />GitHub</a>}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="wrap">© {anio} {perfil.nombre}. Hecho con Astro.</div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById('theme-btn')?.addEventListener('click', () => {
+      const dark =
+        root.dataset.theme === 'dark' ||
+        (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+      const next = dark ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (_) {}
+    });
+    document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+  </script>
+</Base>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+  .brand:hover { text-decoration: none; }
+  .logo {
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+    background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 800;
+  }
+  .nav { display: none; gap: 22px; margin-left: auto; }
+  .nav a { color: var(--muted); font-size: 15px; font-weight: 500; }
+  .nav a:hover { color: var(--text); text-decoration: none; }
+  .theme-btn {
+    margin-left: auto; display: grid; place-items: center; width: 38px; height: 38px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer;
+  }
+  .theme-btn :global(.i-sun) { display: none; }
+  :global(:root[data-theme='dark']) .theme-btn :global(.i-sun) { display: block; }
+  :global(:root[data-theme='dark']) .theme-btn :global(.i-moon) { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme-btn :global(.i-sun) { display: block; }
+    :global(:root:not([data-theme='light'])) .theme-btn :global(.i-moon) { display: none; }
+  }
+  @media (min-width: 860px) {
+    .nav { display: flex; }
+    .theme-btn { margin-left: 8px; }
+  }
+
+  .hero { padding-top: 56px; }
+  .hero-in { display: grid; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 800; letter-spacing: -0.02em; }
+  .hero-role { font-size: clamp(18px, 2.4vw, 22px); color: var(--accent); font-weight: 600; margin-top: 10px; }
+  .hero-sum { color: var(--muted); margin-top: 18px; max-width: 600px; font-size: 17px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .hero-meta { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 15px; }
+  .hero-meta li { display: flex; align-items: center; gap: 6px; }
+  .hero-meta .icon { width: 18px; height: 18px; }
+  .print-only { display: none !important; }
+  .hero-card { padding: 28px; display: grid; gap: 20px; justify-items: center; }
+  .avatar {
+    width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 40px; font-weight: 800; color: var(--on-accent);
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  }
+  .term {
+    width: 100%; background: #0b1211; color: #cfe3df; border-radius: 10px; padding: 16px 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.75;
+  }
+  .term .c { color: #2dd4bf; }
+  .term .o { color: #9fb6b1; }
+  .cursor { animation: blink 1s steps(1) infinite; color: #2dd4bf; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (min-width: 900px) { .hero-in { grid-template-columns: 1.5fr 1fr; } }
+
+  .stats { list-style: none; padding: 0; margin: 48px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  .stats li { padding: 18px; display: grid; gap: 4px; }
+  .stats strong { font-size: 28px; color: var(--accent); font-weight: 800; }
+  .stats span { color: var(--muted); font-size: 14px; line-height: 1.35; }
+  @media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+
+  .alt { background: var(--surface-2); }
+  .grid-3, .grid-2 { display: grid; gap: 16px; }
+  @media (min-width: 700px) { .grid-3, .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+  .svc { padding: 24px; display: grid; gap: 10px; align-content: start; }
+  .svc h3 { font-size: 18px; }
+  .svc p, .proj p { color: var(--muted); font-size: 15px; }
+  .svc-ic {
+    width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .shop { margin-top: 16px; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: center; border-style: dashed; }
+  .shop > div { flex: 1 1 260px; }
+  .shop h3 { font-size: 18px; }
+  .shop p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+
+  .timeline { list-style: none; padding: 0 0 0 22px; margin: 0; border-left: 2px solid var(--line); display: grid; gap: 34px; }
+  .timeline > li { position: relative; }
+  .timeline > li::before {
+    content: ''; position: absolute; left: -30px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 0 4px var(--bg);
+  }
+  .tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+  .tl-head h3 { font-size: 19px; }
+  .tl-co { color: var(--accent); font-weight: 600; margin-top: 2px; }
+  .tl-date { font-size: 14px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .tl-desc { color: var(--muted); margin-top: 8px; font-style: italic; }
+  .timeline ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 8px; }
+  .timeline ul strong { color: var(--text); font-weight: 600; }
+  .tl-tags { margin-top: 14px; }
+
+  .proj { padding: 24px; display: grid; gap: 10px; align-content: start; }
+  .proj-rol { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+  .proj h3 { font-size: 19px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+  .skill { padding: 22px; display: grid; gap: 12px; align-content: start; }
+  .skill h3 { font-size: 16px; }
+
+  .two-col { display: grid; gap: 40px; }
+  @media (min-width: 900px) { .two-col { grid-template-columns: 2fr 1fr; } }
+  .edu { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+  .edu li { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: start; }
+  .edu li .tl-date { grid-column: 2; }
+  @media (min-width: 600px) {
+    .edu li { grid-template-columns: auto 1fr auto; }
+    .edu li .tl-date { grid-column: auto; }
+  }
+  .edu-ic { color: var(--accent); margin-top: 2px; }
+  .edu h3 { font-size: 16.5px; }
+  .edu p { color: var(--muted); font-size: 15px; }
+  .langs { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .langs li { padding: 16px 18px; display: flex; justify-content: space-between; }
+  .langs span { color: var(--muted); }
+
+  .contact { padding: 32px; display: grid; gap: 24px; }
+  .contact h2 { font-size: clamp(24px, 3.6vw, 32px); }
+  .contact p { color: var(--muted); margin-top: 8px; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (min-width: 860px) { .contact { grid-template-columns: 1fr auto; align-items: center; padding: 40px; } }
+
+  .footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+
+  @media print {
+    .print-only { display: flex !important; }
+    .hero { padding-top: 0; }
+    .hero-in { grid-template-columns: 1fr; }
+    .stats { display: none; }
+    .alt { background: #fff; }
+    .timeline > li::before { box-shadow: none; }
+  }
+</style>
