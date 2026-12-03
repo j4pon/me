@@ -68,7 +68,7 @@ const nav = [
             <span class="c">$</span> stack --top<br />
             <span class="o">go · java · c# · angular · oracle</span><br />
             <span class="c">$</span> foco<br />
-            <span class="o">fintech · pagos · apis</span><span class="cursor">▍</span>
+            <span class="o">fintech · pagos · apis · ia</span><span class="cursor">▍</span>
           </div>
         </div>
       </div>
@@ -121,7 +121,8 @@ const nav = [
         </div>
         <ol class="timeline">
           {experiencia.map((e) => (
-            <li>
+            <li class:list={[{ 'tl-star card': e.destacado }]}>
+              {e.destacado && <span class="tl-badge">Experiencia principal · +12 años</span>}
               <div class="tl-head">
                 <div>
                   <h3>{e.cargo}</h3>
@@ -352,6 +353,19 @@ const nav = [
   .timeline ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 8px; }
   .timeline ul strong { color: var(--text); font-weight: 600; }
   .tl-tags { margin-top: 14px; }
+  .timeline > li.tl-star {
+    padding: 22px 22px 22px 24px;
+    margin-left: -6px;
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    border-left: 4px solid var(--accent);
+  }
+  .timeline > li.tl-star::before { left: -26px; top: 28px; width: 14px; height: 14px; }
+  .tl-star .tl-head h3 { font-size: 21px; }
+  .tl-badge {
+    display: inline-block; margin-bottom: 10px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-accent);
+    background: var(--accent); padding: 3px 10px; border-radius: 999px;
+  }
 
   .proj { padding: 24px; display: grid; gap: 10px; align-content: start; }
   .proj-rol { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
