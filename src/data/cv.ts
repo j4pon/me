@@ -13,13 +13,13 @@ export const perfil = {
   linkedin: '', // ej. 'https://www.linkedin.com/in/tu-usuario'
   github: 'https://github.com/j4pon',
   resumen:
-    'Soy Ingeniero de Sistemas y llevo más de 15 años convirtiendo necesidades de negocio en software que funciona. Empecé en telecomunicaciones, pasé por ERPs y pasarelas de pago, y desde 2014 construyo sistemas para bancos y financieras, donde cada transacción cuenta. Me gusta entender el problema antes de escribir código, trabajar en equipo y hacerme cargo de un proyecto de principio a fin. Aprendo rápido y me adapto a la tecnología que el proyecto necesite; hoy sumo la inteligencia artificial a mi forma de trabajar para entregar más rápido y con más calidad.',
+    'Ingeniero de Sistemas con más de 15 años construyendo software full-stack, integraciones financieras e infraestructura. Diseño y llevo a producción sistemas transaccionales, banca online, pasarelas de pago y apps móviles, de punta a punta: del análisis al despliegue, con foco en calidad, rendimiento y disponibilidad.',
 };
 
 export const cifras = [
   { valor: '+15', etiqueta: 'años en desarrollo de software' },
+  { valor: '+12', etiqueta: 'años en el sector financiero' },
   { valor: '7', etiqueta: 'lenguajes en producción' },
-  { valor: '+12', etiqueta: 'años en ADITIVA' },
   { valor: 'E2E', etiqueta: 'del análisis al despliegue' },
 ];
 
@@ -62,7 +62,6 @@ export const servicios = [
 ];
 
 export const habilidades = [
-  { grupo: 'IA aplicada', items: ['Claude Code', 'Agentes de código', 'Prompting técnico', 'Pruebas y documentación con IA'] },
   { grupo: 'Lenguajes', items: ['Go', 'Java SE/EE', 'C#', 'TypeScript', 'JavaScript', 'Python', 'PHP'] },
   { grupo: 'Frontend', items: ['Angular', 'React', 'Vue.js', 'Astro', 'Ionic', 'Xamarin', 'HTML5', 'CSS3 / Sass', 'Bootstrap'] },
   { grupo: 'Backend', items: ['Spring', 'Hibernate / JPA', 'JBoss', 'Node.js', 'APIs REST/JSON', 'JWT / OAuth', 'SSE'] },
@@ -120,9 +119,7 @@ export const experiencia = [
     cargo: 'Analista / Desarrollador Senior',
     periodo: 'Jul 2014 – Actualidad',
     descripcion: 'Servicios tecnológicos para el sector financiero y retail.',
-    destacado: true,
     logros: [
-      'Desarrollo asistido por IA: incorporé agentes de código (Claude Code) al ciclo de desarrollo para diseñar, programar, probar y documentar, acortando los tiempos de entrega.',
       'Sistema de Administración de Tarjetas (SAT): solicitud y reparto de tarjetas a nivel nacional.',
       'Integración transaccional entre TFC y Unibanca.',
       'Banca online e intranet: transferencias, pago de créditos y consulta de saldos.',
@@ -131,7 +128,6 @@ export const experiencia = [
       'APIs RESTful con autenticación JWT para clientes web y móviles.',
       'Sistemas cliente-servidor de alta concurrencia y disponibilidad.',
     ],
-    tags: ['Java EE', 'Go', 'C# / .NET', 'Angular', 'Oracle', 'JBoss', 'IA'],
   },
   {
     empresa: 'Jardines de la Paz',
