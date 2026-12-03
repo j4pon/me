@@ -73,7 +73,7 @@ export const habilidades = [
 
 export const proyectos = [
   {
-    nombre: 'Servicredi — Procesador de adelantos de efectivo',
+    nombre: 'Procesador de adelantos de efectivo',
     rol: 'ADITIVA · Arquitectura y desarrollo',
     texto:
       'Plataforma fintech que recibe solicitudes de adelanto, valida al cliente y su línea de crédito, y abona en su cuenta vía API bancaria. Microservicios en Go con balanceador propio, cola Oracle AQ, journal append-only, notificaciones en tiempo real y consolas Angular para operadores.',
@@ -122,7 +122,6 @@ export const experiencia = [
     descripcion: 'Servicios tecnológicos para el sector financiero y retail.',
     logros: [
       'Procesador de adelantos de efectivo para Servicredi: arquitectura y desarrollo de la plataforma que valida al cliente y su línea de crédito y abona en su cuenta vía API bancaria (BaaS). Microservicios en Go, balanceador propio, cola Oracle AQ, journal append-only, OAuth con firma de mensajes, notificaciones en tiempo real y consolas de operación en Angular.',
-      'Desarrollo asistido por IA: uso agentes de código (Claude Code) en el día a día para diseñar, programar, probar y documentar, reduciendo los tiempos de entrega.',
       'Sistema de Administración de Tarjetas (SAT): solicitud y reparto de tarjetas a nivel nacional.',
       'Integración transaccional entre TFC y Unibanca.',
       'Banca online e intranet: transferencias, pago de créditos y consulta de saldos.',
